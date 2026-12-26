@@ -1,0 +1,302 @@
+{
+  "author": "FirmwareIndex",
+  "authorUrl": "https://firmwareindex.com/",
+  "cloudEndpoint": "https://firmwareindex.com/mcp",
+  "description": "Newest Samsung Galaxy firmware per model and region, build history, security support end and build number lookup. Eight read-only tools, no account or key.",
+  "homepage": "https://firmwareindex.com/mcp/",
+  "identifier": "looksgoods-firmwareindex-mcp",
+  "name": "FirmwareIndex",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "samsung",
+    "firmware",
+    "android",
+    "security-updates",
+    "open-data"
+  ],
+  "tools": [
+    {
+      "name": "find_model",
+      "title": "Find a Samsung model",
+      "description": "Search Samsung Galaxy phones, tablets and watches by name or partial model number (for example 'Galaxy S24 Ultra' or 'A556'). Returns model numbers with their FirmwareIndex page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Device name or part of the model number",
+            "maxLength": 80
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find a Samsung model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_model",
+      "title": "Get firmware of a model",
+      "description": "Newest firmware build of a Samsung model number with date, Android version, security patch level and bootloader revision, the most recent builds and the promised end of security support.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Samsung model number, e.g. SM-S928B",
+            "maxLength": 20
+          },
+          "builds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50,
+            "default": 5,
+            "description": "How many recent builds to list"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get firmware of a model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "latest_in_region",
+      "title": "Get newest firmware for a region",
+      "description": "Newest firmware build of a Samsung model in one region (CSC code such as EUX for Europe or XAA for the USA), and whether that region already has the newest build.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Samsung model number, e.g. SM-S928B",
+            "maxLength": 20
+          },
+          "region": {
+            "type": "string",
+            "description": "3-character CSC region code, e.g. EUX",
+            "maxLength": 3
+          }
+        },
+        "required": [
+          "model",
+          "region"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get newest firmware for a region",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_regions",
+      "title": "List regions",
+      "description": "List Samsung region (CSC) codes with country or carrier name. With a model: the regions that model has firmware for, with the newest build in each. Use it to turn a country into a region code for latest_in_region.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Samsung model number, e.g. SM-S928B. Leave out for all regions",
+            "maxLength": 20
+          },
+          "query": {
+            "type": "string",
+            "description": "Country, carrier or code to filter by, e.g. Germany",
+            "maxLength": 40
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List regions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "build_history",
+      "title": "List the build history of a model",
+      "description": "All firmware builds of a Samsung model, newest first, with date, Android version, update type and security patch level. Filter by date and type, page with offset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Samsung model number, e.g. SM-S928B",
+            "maxLength": 20
+          },
+          "since": {
+            "type": "string",
+            "description": "Only builds from this date on, YYYY-MM or YYYY-MM-DD",
+            "maxLength": 10
+          },
+          "type": {
+            "type": "string",
+            "description": "Update type",
+            "enum": [
+              "security",
+              "feature",
+              "os"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Results per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Skip this many results (next_offset of the last page)"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List the build history of a model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_models",
+      "title": "List models",
+      "description": "List Samsung models by category and state of security support, the model with the most recent build first. Page with offset. To look up one device by name use find_model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Device type",
+            "enum": [
+              "phone",
+              "tablet",
+              "watch",
+              "other"
+            ]
+          },
+          "support": {
+            "type": "string",
+            "description": "active: promised security updates still run; ended: the promised date has passed; unknown: no announcement known (most older devices)",
+            "enum": [
+              "active",
+              "ended",
+              "unknown"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "Results per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Skip this many results (next_offset of the last page)"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List models",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "support_end",
+      "title": "Check security support end",
+      "description": "When Samsung's promised security updates end for a model, whether that date has passed, and how long ago the last build appeared.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Samsung model number, e.g. SM-A546B",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check security support end",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "identify_build",
+      "title": "Identify a build number",
+      "description": "Find the model for a Samsung build number (e.g. S928BXXS6EZK1) and whether it is the newest build for that model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "string",
+            "description": "Samsung build number (PDA/AP)",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "build"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Identify a build number",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
