@@ -298,5 +298,6 @@
         "openWorldHint": false
       }
     }
-  ]
+  ],
+  "version": "1.1.0"
 }
